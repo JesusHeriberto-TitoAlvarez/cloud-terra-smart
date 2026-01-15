@@ -1,0 +1,41 @@
+# ========================
+# Environment variables
+# ========================
+.env
+*.env
+
+# ========================
+# Google / Cloud credentials
+# ========================
+BusinessProfile.json
+GoogleAds.json
+GoogleFirestore.json
+GoogleSheets.json
+*google*.json
+
+# ========================
+# Google App Engine / Cloud configs
+# ========================
+app.yaml
+app-monitors.yaml
+google-ads.yaml
+
+# ========================
+# Python
+# ========================
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+
+# ========================
+# Logs & temp files
+# ========================
+*.log
+
+# ========================
+# OS files
+# ========================
+.DS_Store
+Thumbs.db
