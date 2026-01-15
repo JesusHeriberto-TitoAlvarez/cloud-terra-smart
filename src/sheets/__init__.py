@@ -1,1 +1,1 @@
-# Para que reconosca a google_sheets como un paquete de python.
+# Paquete de utilidades y monitores relacionados con Google Sheets.

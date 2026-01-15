@@ -1,11 +1,16 @@
 import requests
+
 from src.config import ACCESS_TOKEN, PHONE_NUMBER_ID, USAR_FIRESTORE
+
+# Selecciona el almacenamiento segun el flag de configuracion.
 
 # Cargar el módulo adecuado según el flag
 if USAR_FIRESTORE:
     from src.data.firestore_storage import guardar_mensaje as agregar_mensaje
 else:
     from src.data.conversation_storage import agregar_mensaje
+
+# Envia un mensaje y guarda la copia en el historial.
 
 def send_message(recipient_id, text):
     """Envía un mensaje a través de la API de WhatsApp y lo guarda en el historial."""

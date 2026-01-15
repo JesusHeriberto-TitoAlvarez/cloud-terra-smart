@@ -1,1 +1,1 @@
-# Para que reconosca a services como un paquete de python.
+# Paquete de servicios de la aplicacion (mensajeria, routing y GPT).

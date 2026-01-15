@@ -1,9 +1,12 @@
-from src.config import openai_client, GPT_MODEL_AVANZADO, TEMPERATURA_CONVERSACION
+from src.config import GPT_MODEL_AVANZADO, TEMPERATURA_CONVERSACION, openai_client
+
+# Servicio que genera la respuesta principal con GPT.
 
 def generar_respuesta(mensaje_usuario, numero, historial):
     print("[GPT] Generando respuesta personalizada...")
 
     # Extraer solo los últimos 6 mensajes útiles para el historial resumido
+    # Limitar historial para reducir tokens.
     historial_resumido = historial[-6:] if len(historial) > 6 else historial
 
     # 🔍 LOG TEMPORAL: ver el historial que se usará
@@ -31,8 +34,10 @@ def generar_respuesta(mensaje_usuario, numero, historial):
     )
 
 
+    # Construir payload con system + historial filtrado.
     mensajes = [{"role": "system", "content": mensaje_system}]
 
+    # Filtrar solo mensajes bien formateados.
     historial_filtrado = [
         mensaje for mensaje in historial
         if isinstance(mensaje, dict)

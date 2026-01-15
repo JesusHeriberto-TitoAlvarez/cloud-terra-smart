@@ -1,13 +1,16 @@
-import gspread
-from google.oauth2.service_account import Credentials
 import pandas as pd
 
+import gspread
+from google.oauth2.service_account import Credentials
+
 # Configuración de Google Sheets
+# Configuracion de Google Sheets para pruebas locales.
 CREDENTIALS_FILE = "CredentialsGoogleSheets.json"
 SHEET_ID = "16MQ_9loHwG1JGV24oD4Qh8XL8hSUU08ZteTEHW12H1U"
 SHEET_NAME = "Hoja 1"
 
 # Autenticación con Google Sheets
+# Autenticacion con Google Sheets.
 scopes = ["https://spreadsheets.google.com/feeds", "https://www.googleapis.com/auth/drive"]
 try:
     creds = Credentials.from_service_account_file(CREDENTIALS_FILE, scopes=scopes)
@@ -19,6 +22,7 @@ except Exception as e:
     exit()
 
 # Function to test reading data from Google Sheets
+# Prueba de lectura de datos desde Google Sheets.
 def test_read_google_sheets_data():
     try:
         values = sheet.get_all_values()
@@ -35,6 +39,7 @@ def test_read_google_sheets_data():
         print(f"❌ Error reading data from Google Sheets: {e}")
 
 # Function to test writing data to Google Sheets
+# Prueba de escritura de datos en Google Sheets.
 def test_write_google_sheets_data():
     try:
         # Get the number of columns
@@ -49,6 +54,7 @@ def test_write_google_sheets_data():
         print(f"❌ Error writing to Google Sheets: {e}")
 
 # Function to check column structure
+# Prueba de estructura de columnas esperadas.
 def test_verify_column_structure():
     try:
         values = sheet.get_all_values()
@@ -71,10 +77,11 @@ def test_verify_column_structure():
     except Exception as e:
         print(f"❌ Error verifying column structure: {e}")
 
-# Run tests
-test_read_google_sheets_data()
-test_write_google_sheets_data()
-test_verify_column_structure()
+# Ejecutar pruebas solo cuando el script se llame directamente.
+if __name__ == "__main__":
+    test_read_google_sheets_data()
+    test_write_google_sheets_data()
+    test_verify_column_structure()
 
 '''
 python src/google_sheets/test_google_sheets.py

@@ -1,5 +1,7 @@
+from src.config import GPT_MODEL_AVANZADO, TEMPERATURA_CONVERSACION, openai_client
 from src.data.firestore_storage import leer_historial
-from src.config import openai_client, GPT_MODEL_AVANZADO, TEMPERATURA_CONVERSACION
+
+# Enrutador de intenciones para respuestas directas o fusionadas.
 
 # === Intenciones activas ===
 from src.services.intentions.intention_creador import detectar_creador
@@ -16,7 +18,7 @@ from src.services.intentions.intention_que_es_google_ads import detectar_que_es_
 # from src.services.intentions.intention_ciudad_empresa import detectar_ciudad_empresa
 # from src.services.intentions.intention_nombre_empresa import detectar_nombre_empresa
 
-# SOLO dos intenciones visibles habilitadas
+# Solo dos intenciones visibles habilitadas.
 INTENCIONES = [
     detectar_creador,
     detectar_que_es_google_ads,
@@ -34,7 +36,7 @@ def preparar_historial_con_inyeccion(mensaje_usuario, numero_usuario):
 
     historial = leer_historial(numero_usuario)
 
-    # Eliminar duplicados exactos por contenido y role
+    # Eliminar duplicados exactos por contenido y role.
     vistos = set()
     historial = [
         m for m in historial

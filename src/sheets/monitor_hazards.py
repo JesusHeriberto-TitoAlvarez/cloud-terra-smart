@@ -8,10 +8,11 @@ import time
 import unicodedata
 
 from src.data.chatbot_sheet_connector import get_all_users
+from src.hazards.notifier_min import send_alert
 from src.hazards.provider_open_meteo import get_precip_forecast
 from src.hazards.rules_min import is_flood_risk
-from src.hazards.notifier_min import send_alert
 
+# Ruta del CSV con localidades y coordenadas.
 CSV_PATH = "src/hazards/locality_map_la_paz.csv"
 
 def _norm(s: str) -> str:
@@ -88,6 +89,7 @@ def evaluar_riesgos(datos_por_localidad_norm):
 
 
 
+# Envia alertas a usuarios con coincidencia de localidad.
 def notificar_usuarios(usuarios, riesgos, localidades_norm_set=None):
     enviados = 0
     localidades_norm_set = localidades_norm_set or set(riesgos.keys())
