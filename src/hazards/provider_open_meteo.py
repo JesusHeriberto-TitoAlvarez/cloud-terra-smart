@@ -3,12 +3,15 @@ provider_open_meteo.py
 Consulta la API de Open-Meteo para obtener precipitaciones por coordenadas.
 """
 
-import requests
 from datetime import datetime, timezone
 
+import requests
+
+# Endpoint base de Open-Meteo.
 OPEN_METEO_URL = "https://api.open-meteo.com/v1/forecast"
 
 def _safe_float(x, default=0.0):
+    """Convierte a float sin romper el flujo si hay valores invalidos."""
     try:
         return float(x)
     except Exception:
@@ -25,6 +28,7 @@ def get_precip_forecast(lat, lon):
         "timestamp_fuente": "YYYY-MM-DDTHH:MM:SSZ"
     }
     """
+    # Parametros para la API de Open-Meteo.
     params = {
         "latitude": lat,
         "longitude": lon,
@@ -62,6 +66,7 @@ def get_precip_forecast(lat, lon):
 
     # Tomamos desde la "siguiente hora" en adelante (índice 0 ya es la hora actual/futura)
     # y sumamos las primeras 1, 3 y 24 entradas si existen.
+    # Sumamos las primeras 1, 3 y 24 horas desde el primer punto disponible.
     p1 = _safe_float(precip[0]) if len(precip) >= 1 else 0.0
     p3 = sum(_safe_float(x) for x in precip[:3]) if len(precip) >= 3 else sum(_safe_float(x) for x in precip)
     p24 = sum(_safe_float(x) for x in precip[:24]) if len(precip) >= 24 else sum(_safe_float(x) for x in precip)

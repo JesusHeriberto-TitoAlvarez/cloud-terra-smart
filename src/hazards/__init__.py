@@ -1,1 +1,1 @@
-# Para que reconosca a google_sheets como un paquete de python.
+# Paquete de utilidades para alertas climaticas y monitoreo de riesgos.
