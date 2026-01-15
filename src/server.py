@@ -20,20 +20,3 @@ if __name__ == "__main__":
     app.run(host="0.0.0.0", port=8080, debug=True)
 
 
-
-'''
-from flask import Flask
-from src.routes import webhook_bp
-
-app = Flask(__name__)
-
-@app.route("/")
-def home():
-    return "El chatbot está funcionando correctamente."
-
-app.register_blueprint(webhook_bp)
-
-#Este bloque es para ejecución local
-if __name__ == "__main__":
-    app.run(host="0.0.0.0", port=8080, debug=True)
-'''
