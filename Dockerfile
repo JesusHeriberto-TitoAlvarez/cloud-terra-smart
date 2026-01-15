@@ -1,3 +1,6 @@
+# Docker image for running the monitoring scripts in a container.
+# Keep this file minimal and deterministic for reproducible builds.
+
 # Usar la imagen oficial de Python 3.11 como base
 FROM python:3.11
 
