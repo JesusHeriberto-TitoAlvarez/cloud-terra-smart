@@ -85,15 +85,15 @@ gcloud app deploy app-monitors.yaml
 El `Dockerfile` sirve como base para contenerizar, pero requiere alinear el archivo de dependencias (`requirements.txt` vs `requirements-terra.txt`) antes de construir.
 
 ## Notas tecnicas relevantes
-- `src/system.py` activa el flujo FSM cuando el usuario escribe `CREAR CAMPAÑA` y permite salir con `SALIR`.
+- `src/system.py` activa el flujo FSM cuando el usuario escribe `Hola` y permite salir con `SALIR`.
 - `src/services/response_service.py` genera respuestas con el modelo avanzado definido en `configuration.py`.
 - El monitor de riesgos usa `src/hazards/locality_map_la_paz.csv` para resolver coordenadas.
 
 ## Estado actual del repo
-El archivo `app-monitors.yaml` referencia scripts bajo `src/google_sheets/` que no existen en este repositorio. El monitor real disponible es `src/sheets/monitor_hazards.py`.
+El archivo `app-monitors.yaml` referencia scripts bajo `src/sheets/monitor_hazards.py`.
 
 ## Licencia
-Proyecto propietario. Uso interno y con autorizacion expresa.
+Este proyecto es propietario (All rights reserved). Se permite usar la lógica y técnicas con atribución explícita al autor, pero está prohibido presentar este proyecto con otro nombre sin autorización expresa.
 
 > ⚠️ **Nota importante**  
 > Este repositorio presenta una versión **parcialmente maquillada del proyecto**.  
