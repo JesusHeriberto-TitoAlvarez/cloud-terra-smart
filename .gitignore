@@ -20,6 +20,9 @@ GoogleSheets.json
 app.yaml
 app-monitors.yaml
 google-ads.yaml
+OpenMeteo.json
+*OpenMeteo*.json
+
 
 # ========================
 # Python
