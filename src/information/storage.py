@@ -2,7 +2,7 @@ from datetime import datetime
 import json
 import os
 
-# Carpeta interna: src/data/conversations
+# Persistencia local en JSON para conversaciones (modo sin Firestore).
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 CARPETA_CONVERSACIONES = os.path.join(BASE_DIR, "conversations")
 
@@ -14,9 +14,11 @@ MAX_MENSAJES_BOT = 6
 if not os.path.exists(CARPETA_CONVERSACIONES):
     os.makedirs(CARPETA_CONVERSACIONES)
 
+# Path al archivo JSON por numero de usuario.
 def ruta_archivo(numero):
     return os.path.join(CARPETA_CONVERSACIONES, f"{numero}.json")
 
+# Crea el archivo base si no existe.
 def inicializar_conversacion(numero):
     ruta = ruta_archivo(numero)
     if not os.path.exists(ruta):
@@ -27,6 +29,7 @@ def inicializar_conversacion(numero):
                 "ultima_actualizacion": datetime.utcnow().isoformat()
             }, f, indent=2)
 
+# Agrega un mensaje al historial local.
 def agregar_mensaje(numero, role, mensaje):
     inicializar_conversacion(numero)
     ruta = ruta_archivo(numero)
@@ -45,6 +48,7 @@ def agregar_mensaje(numero, role, mensaje):
     with open(ruta, "w", encoding="utf-8") as f:
         json.dump(datos, f, indent=2)
 
+# Devuelve historial reciente (mezclado por timestamp).
 def leer_historial(numero, max_user=MAX_MENSAJES_USUARIO, max_bot=MAX_MENSAJES_BOT):
     ruta = ruta_archivo(numero)
     if not os.path.exists(ruta):
@@ -60,6 +64,7 @@ def leer_historial(numero, max_user=MAX_MENSAJES_USUARIO, max_bot=MAX_MENSAJES_B
     mensajes_combinados = sorted(ultimos_usuario + ultimos_bot, key=lambda x: x["timestamp"])
     return mensajes_combinados
 
+# Actualiza el nombre del usuario en el archivo local.
 def actualizar_nombre(numero, nombre):
     ruta = ruta_archivo(numero)
     if not os.path.exists(ruta):
@@ -74,6 +79,7 @@ def actualizar_nombre(numero, nombre):
     with open(ruta, "w", encoding="utf-8") as f:
         json.dump(datos, f, indent=2)
 
+# Obtiene el nombre si esta almacenado; omite el placeholder "Usuario".
 def obtener_nombre(numero):
     ruta = ruta_archivo(numero)
     if not os.path.exists(ruta):
