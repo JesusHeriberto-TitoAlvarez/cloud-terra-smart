@@ -1,5 +1,7 @@
-from src.config import openai_client, GPT_MODEL_AVANZADO, TEMPERATURA_INTENCIONES
+from src.config import GPT_MODEL_AVANZADO, TEMPERATURA_INTENCIONES, openai_client
 from src.services.helpers.helper_creador import obtener_respuesta_creador_dinamica
+
+# Intencion: detectar preguntas sobre el creador del chatbot.
 
 def es_pregunta_sobre_creador(mensaje_usuario):
     """

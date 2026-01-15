@@ -1,5 +1,7 @@
-from src.config import openai_client, GPT_MODEL_AVANZADO, TEMPERATURA_CONVERSACION
+from src.config import GPT_MODEL_AVANZADO, TEMPERATURA_CONVERSACION, openai_client
 from src.data.firestore_storage import leer_historial
+
+# Helper: genera respuesta sobre el creador con contexto reciente.
 
 def obtener_respuesta_creador_dinamica(numero_usuario):
     """
@@ -9,7 +11,7 @@ def obtener_respuesta_creador_dinamica(numero_usuario):
 
     historial_completo = leer_historial(numero_usuario)
 
-    # Separar mensajes por roles
+    # Separar mensajes por roles.
     ultimos_usuario = [m for m in historial_completo if m["role"] == "user"][-6:]
     ultimos_chatbot = [m for m in historial_completo if m["role"] == "assistant"][-6:]
 

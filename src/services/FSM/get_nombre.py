@@ -1,8 +1,10 @@
-from src.config import openai_client, GPT_MODEL_AVANZADO, TEMPERATURA_DATOS_PERSONALES, TEMPERATURA_CONVERSACION
-from src.data.chatbot_sheet_connector import update_user_field
-from src.data.firestore_storage import guardar_mensaje, leer_historial
 import re
 
+from src.config import GPT_MODEL_AVANZADO, TEMPERATURA_CONVERSACION, TEMPERATURA_DATOS_PERSONALES, openai_client
+from src.data.chatbot_sheet_connector import update_user_field
+from src.data.firestore_storage import guardar_mensaje, leer_historial
+
+# FSM: extrae el nombre del usuario y actualiza estado en Google Sheets.
 def procesar_nombre_usuario(numero_usuario, mensaje_usuario):
     """
     Extrae el nombre del mensaje usando GPT y lo guarda en Google Sheets.
@@ -10,6 +12,7 @@ def procesar_nombre_usuario(numero_usuario, mensaje_usuario):
     Si es inválido, explica con naturalidad y espera una nueva entrada.
     """
 
+    # Prompt para extraer nombre propio con GPT.
     prompt = [
         {"role": "system", "content": (
             "Eres un chatbot profesional conectado con Google Ads para ayudar a las personas a crear anuncios.\n"
@@ -47,6 +50,7 @@ def procesar_nombre_usuario(numero_usuario, mensaje_usuario):
             historial = leer_historial(numero_usuario, max_user=3, max_bot=3)
             historial_texto = "".join([f"{m['role']}: {m['content']}\n" for m in historial])
 
+            # Prompt para reintentar cuando el nombre no es valido.
             prompt_reintento = [{
                 "role": "system",
                 "content": (

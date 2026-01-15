@@ -1,5 +1,7 @@
-from src.config import openai_client, GPT_MODEL_AVANZADO, TEMPERATURA_CONVERSACION
+from src.config import GPT_MODEL_AVANZADO, TEMPERATURA_CONVERSACION, openai_client
 from src.data.firestore_storage import leer_historial
+
+# Helper: respuesta adaptada a bolivianismos en contexto comercial.
 
 def obtener_respuesta_bolivianismo(numero_usuario):
     """

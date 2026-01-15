@@ -1,5 +1,7 @@
-from src.config import openai_client, GPT_MODEL_AVANZADO, TEMPERATURA_INTENCIONES
+from src.config import GPT_MODEL_AVANZADO, TEMPERATURA_INTENCIONES, openai_client
 from src.services.helpers.helper_bolivianismo import obtener_respuesta_bolivianismo
+
+# Intencion: detectar bolivianismos comerciales y responder con contexto.
 
 def contiene_bolivianismo_comercial(mensaje_usuario):
     """

@@ -1,8 +1,10 @@
+from src.config import GPT_MODEL_AVANZADO, TEMPERATURA_CONVERSACION, openai_client
 from src.data.chatbot_sheet_connector import get_user_field, update_user_field
-from src.services.FSM.get_nombre import procesar_nombre_usuario
-from src.services.FSM.get_empresa import procesar_nombre_empresa  # reusamos nombre para Localidad
 from src.data.firestore_storage import leer_historial
-from src.config import openai_client, GPT_MODEL_AVANZADO, TEMPERATURA_CONVERSACION
+from src.services.FSM.get_empresa import procesar_nombre_empresa  # reusamos nombre para Localidad
+from src.services.FSM.get_nombre import procesar_nombre_usuario
+
+# Flujo FSM minimo para registro de usuario (nombre y localidad).
 
 def ejecutar_flujo_creacion_campana(numero_usuario, mensaje_usuario=None):
     """
@@ -16,7 +18,7 @@ def ejecutar_flujo_creacion_campana(numero_usuario, mensaje_usuario=None):
 
     estado = get_user_field(numero_usuario, "Estado")
 
-    # 1) Inicio: pedir NOMBRE
+    # 1) Inicio: pedir nombre.
     if estado == "no iniciada":
         historial = leer_historial(numero_usuario, max_user=3, max_bot=3)
         mensajes = [{"role": h["role"], "content": h["content"]} for h in historial]
@@ -43,11 +45,11 @@ def ejecutar_flujo_creacion_campana(numero_usuario, mensaje_usuario=None):
             return "Estoy conectado a Google Ads para ayudarte. ¿Me dices tu nombre por favor?"
         return txt
 
-    # 2) Captura de NOMBRE
+    # 2) Captura de nombre.
     if estado == "Esperando Nombre":
         return procesar_nombre_usuario(numero_usuario, mensaje_usuario)
 
-    # 3) Ya hay nombre: pedir LOCALIDAD
+    # 3) Ya hay nombre: pedir localidad.
     if estado == "Nombre Registrado":
         historial = leer_historial(numero_usuario, max_user=3, max_bot=3)
         mensajes = [{"role": h["role"], "content": h["content"]} for h in historial]
@@ -73,11 +75,11 @@ def ejecutar_flujo_creacion_campana(numero_usuario, mensaje_usuario=None):
             return "Gracias. Ahora, ¿en qué ciudad o localidad atiendes?"
         return txt
 
-    # 4) Captura de LOCALIDAD
+    # 4) Captura de localidad.
     if estado == "Esperando Localidad":
         return procesar_nombre_empresa(numero_usuario, mensaje_usuario)  # reuso: ahora extrae localidad
 
-    # 5) Finalizar
+    # 5) Finalizar.
     if estado == "Localidad Registrada":
         update_user_field(numero_usuario, "Estado", "Finalizado")
 

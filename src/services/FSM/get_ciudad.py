@@ -1,8 +1,10 @@
-from src.config import openai_client, GPT_MODEL_AVANZADO, TEMPERATURA_DATOS_PERSONALES, TEMPERATURA_CONVERSACION
-from src.data.chatbot_sheet_connector import update_user_field
-from src.data.firestore_storage import guardar_mensaje, leer_historial
 import re
 
+from src.config import GPT_MODEL_AVANZADO, TEMPERATURA_CONVERSACION, TEMPERATURA_DATOS_PERSONALES, openai_client
+from src.data.chatbot_sheet_connector import update_user_field
+from src.data.firestore_storage import guardar_mensaje, leer_historial
+
+# FSM: extrae ciudad/departamento y actualiza estado de campana.
 def procesar_ciudad_usuario(numero_usuario, mensaje_usuario):
     """
     Extrae la ciudad del mensaje usando GPT y la guarda en Google Sheets.
@@ -10,6 +12,7 @@ def procesar_ciudad_usuario(numero_usuario, mensaje_usuario):
     Si es inválida, explica con naturalidad y espera una nueva entrada.
     """
 
+    # Prompt para extraer la ciudad o departamento con GPT.
     prompt = [
         {"role": "system", "content": (
             "Eres un chatbot profesional conectado con Google Ads que está ayudando a personas a crear campañas publicitarias.\n"
@@ -43,6 +46,7 @@ def procesar_ciudad_usuario(numero_usuario, mensaje_usuario):
             historial = leer_historial(numero_usuario, max_user=3, max_bot=3)
             historial_texto = "".join([f"{m['role']}: {m['content']}\n" for m in historial])
 
+            # Prompt de reintento cuando no se detecta ciudad valida.
             prompt_reintento = [{
                 "role": "system",
                 "content": (

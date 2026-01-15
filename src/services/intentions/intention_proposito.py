@@ -1,5 +1,7 @@
-from src.config import openai_client, GPT_MODEL_AVANZADO, TEMPERATURA_INTENCIONES
+from src.config import GPT_MODEL_AVANZADO, TEMPERATURA_INTENCIONES, openai_client
 from src.services.helpers.helper_proposito import obtener_respuesta_proposito
+
+# Intencion: detectar preguntas sobre el proposito del chatbot.
 
 def es_pregunta_sobre_proposito(mensaje_usuario):
     """
